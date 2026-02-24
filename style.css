@@ -1,0 +1,176 @@
+body {
+    margin: 0;
+    background: #153a7a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Arial Black', sans-serif;
+}
+
+.container {
+    display: flex;
+    gap: 80px;
+    align-items: center;
+}
+
+#board {
+    width: 600px;
+    height: 600px;
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    grid-template-rows: repeat(15, 1fr);
+    border: 6px solid #222;
+    background: white;
+    position: relative;
+    box-shadow: 0 0 60px rgba(0,0,0,0.6);
+}
+
+.cell {
+    border: 0.5px solid #ccc;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Quadrant Colors */
+.red { background: #f44336 !important; }
+.green { background: #4caf50 !important; }
+.yellow { background: #ffeb3b !important; }
+.blue { background: #00bcd4 !important; }
+
+/* Home Boxes */
+.home-box {
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+}
+
+.white-inner {
+    width: 170px;
+    height: 170px;
+    background: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    place-items: center;
+    border-radius: 12px;
+}
+
+/* Turn Indicator Styling */
+.turn-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.1);
+    padding: 8px 18px;
+    border-radius: 50px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.indicator-token {
+    width: 18px;
+    height: 18px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    border: 2px solid white;
+}
+
+#turnText {
+    color: white;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+/* Map-Pin Tokens */
+.token {
+    width: 42px;
+    height: 42px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    border: 3px solid white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    cursor: pointer;
+    background: currentColor;
+    position: relative;
+    transition: top 0.2s ease, left 0.2s ease;
+}
+
+.token::after {
+    content: "";
+    width: 14px; height: 14px; background: white; border-radius: 50%;
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.token.red { color: #f44336; }
+.token.green { color: #4caf50; }
+.token.yellow { color: #ffeb3b; }
+.token.blue { color: #00bcd4; }
+
+/* Jump Animation */
+.token.jumping { animation: tokenJump 0.25s ease-out; }
+@keyframes tokenJump {
+    50% { transform: rotate(-45deg) scale(1.2) translateY(-10px); }
+}
+
+.cell .token { width: 28px; height: 28px; border-width: 2px; }
+
+/* Arrows (Icons Only, Pointing Inward) */
+.arrow-cell {
+    background-color: transparent !important;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 85%;
+    z-index: 20;
+}
+.red-arrow { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f44336'%3E%3Cpath d='M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z'/%3E%3C/svg%3E") !important; }
+.green-arrow { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234caf50'%3E%3Cpath d='M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z'/%3E%3C/svg%3E") !important; transform: rotate(90deg); }
+.yellow-arrow { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffeb3b'%3E%3Cpath d='M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z'/%3E%3C/svg%3E") !important; transform: rotate(180deg); }
+.blue-arrow { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300bcd4'%3E%3Cpath d='M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z'/%3E%3C/svg%3E") !important; transform: rotate(-90deg); }
+
+.star-cell::before { content: "★"; color: rgba(0,0,0,0.2); font-size: 24px; }
+
+/* Center and Dice */
+.center-finish { position: absolute; width: 120px; height: 120px; top: 240px; left: 240px; z-index: 100; }
+.red-tr, .green-tr, .yellow-tr, .blue-tr { position: absolute; width: 0; height: 0; border: 60px solid transparent; }
+.red-tr { border-left-color: #f44336; left: 0; }
+.green-tr { border-top-color: #4caf50; top: 0; }
+.yellow-tr { border-right-color: #ffeb3b; right: 0; }
+.blue-tr { border-bottom-color: #00bcd4; bottom: 0; }
+
+.dice-section { text-align: center; }
+.dice {
+    width: 90px; height: 90px; background: white; border-radius: 15px;
+    display: grid; grid-template-columns: repeat(3, 1fr); padding: 12px; gap: 8px; margin: 20px auto;
+    box-shadow: inset 0 -5px 10px rgba(0,0,0,0.1), 0 10px 20px rgba(0,0,0,0.3);
+    border: 2px solid #ddd;
+}
+.dot { width: 18px; height: 18px; background: #222; border-radius: 50%; visibility: hidden; }
+.dice.rolling { animation: diceSpin 0.4s infinite linear; }
+@keyframes diceSpin {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(180deg) translateY(-10px); }
+    100% { transform: rotate(360deg); }
+}
+#rollBtn { padding: 12px 35px; border: none; background: white; border-radius: 8px; font-weight: bold; cursor: pointer; color: #153a7a; }
+
+/* Ensure cells can contain multiple tokens neatly */
+.cell {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Stacking refinement */
+.cell .token {
+    position: absolute; /* Allows for overlapping */
+    transition: all 0.2s ease;
+}
